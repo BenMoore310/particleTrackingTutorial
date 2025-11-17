@@ -1,0 +1,214 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  11
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      cloudProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+//type        cloud;
+
+solution
+{
+    active	    true;
+    coupled         false;
+    transient       yes;
+    cellValueSourceCorrection off;
+    //calcFrequency   1;
+    maxCo           0.1;
+    //maxTrackTime    0.01;
+
+    interpolationSchemes
+    {
+        rho         cell;
+        U           cellPoint;
+        mu          cell;
+	p		cell;
+       // alpha.water       cell;
+	curlUcDt	cellPointFace;
+    }
+
+    //averagingMethod dual;
+
+    integrationSchemes
+    {
+        U               Euler;
+    }
+
+    sourceTerms
+    {
+        //resetOnStartup	false;
+	schemes
+        {
+            U           semiImplicit 1;
+        }
+    }
+}
+
+constantProperties
+{
+    rho0            5100;
+}
+
+subModels
+{
+    particleForces
+    {
+        //ErgunWenYuDrag
+        //{
+        //    alphac alpha.water;
+        //}
+	sphereDrag;
+        gravity;
+	SaffmanMeiLiftForce{};
+    }
+
+    injectionModels
+    {
+        particle1
+        {
+            type            patchInjection;
+            massTotal       1.05e-8;
+            //massFlowRate       6.817e-6;
+            parcelsPerSecond	2500;
+	    SOI             1005;
+	    duration	    1;
+	    patch 	    inlet;
+            parcelBasisType mass;
+            U0              (0.0281 0 0);
+            //nParticle		5000;     
+	    //positionsFile	positions.dat;
+	    uniformParcelSize	1;
+	    flowRateProfile 1;
+            sizeDistribution
+            {
+                type    fixedValue;
+                fixedValueDistribution
+                {
+                        value   11.6045e-6;
+                }
+            }
+        }
+     }
+        
+
+    dispersionModel stochasticDispersionRAS;
+
+    patchInteractionModel localInteraction;
+
+    localInteractionCoeffs
+    {
+        patches
+        (
+            free_surface
+            {
+                type none;
+            }
+            walls
+            {
+                type rebound;
+                e    0.97;
+                mu   0.09;
+            }
+            inlet
+            {
+                type rebound;
+                e    0.97;
+                mu   0.09;
+            }
+            outlet
+            {
+                type escape;
+            }
+        );
+    }
+
+    heatTransferModel none;
+
+    surfaceFilmModel none;
+/*
+    packingModel implicit;
+
+    explicitCoeffs
+    {
+        particleStressModel
+        {
+            type HarrisCrighton;
+            alphaPacked 0.6;
+            pSolid 10.0;
+            beta 2.0;
+            eps 1.0e-7;
+        }
+        correctionLimitingMethod
+        {
+            type absolute;
+            e 0.9;
+        }
+    }
+
+    implicitCoeffs
+    {
+        alphaMin 0.0001;
+        rhoMin 1.0;
+        applyLimiting true;
+        applyGravity true;
+        particleStressModel
+        {
+            type HarrisCrighton;
+            alphaPacked 0.6;
+            pSolid 5.0;
+            beta 2.0;
+            eps 1.0e-2;
+        }
+    }
+*/
+    //dampingModel none;
+
+    //isotropyModel stochastic;
+
+    collisionModel	none;
+/*
+    stochasticCoeffs
+    {
+        timeScaleModel
+        {
+            type isotropic;
+            alphaPacked 0.6;
+            e 0.9;
+        }
+    }
+*/
+    stochasticCollisionModel none;
+
+    radiation off;
+}
+
+
+cloudFunctions
+{
+        patchPost1
+        {
+                type particlePostProcessing;
+                enabled true;
+                writeControl writeTime;
+                log yes;
+                clouds (cloud);
+                maxStoredParcels 550000;
+                patches (outlet);
+
+        }
+
+
+}
+
+
+// ************************************************************************* //
+

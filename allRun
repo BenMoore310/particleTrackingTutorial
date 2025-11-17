@@ -1,0 +1,11 @@
+cp system/controlDictSIMPLE system/controlDict
+cp system/fvSchemesSIMPLE system/fvSchemes
+
+simpleFoam
+
+cp system/controlDictIUKPF system/controlDict
+cp system/fvSchemesIUKPF system/fvSchemes
+
+icoUncoupledKinematicParcelFoam
+
+foamToVTK
