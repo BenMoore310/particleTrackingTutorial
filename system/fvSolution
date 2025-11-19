@@ -84,23 +84,6 @@ solvers
     }
 
 }
-PIMPLE
-{
-    nOuterCorrectors 2;
-    nCorrectors     4;
-    momentumPredictor yes;
-    nNonOrthogonalCorrectors 0;
-    pRefCell        0;
-    pRefValue       0;
-    residualControl
-    {
-	"(p|U|k|omega)"
-	{
-		tolerance	1e-5;
-		relTol		0;
-	}
-    }
-}
 
 SIMPLE
 {
@@ -115,18 +98,6 @@ SIMPLE
 }
 
 
-/*
-relaxationFactors
-{
-	p		0.3;
-	U		0.7;
-	k		0.7;
-	epsilon		0.7;
-	omega		0.7;
-	R		0.7;
-	nuTilda		0.7;
-}
-*/
 
 relaxationFactors
 {
@@ -138,10 +109,6 @@ relaxationFactors
 	}
 	equations
 	{
-		//p	0.3;
-		//U	0.7;
-		//"(k|omega|nuTilda)"	0.7;
-		//"(U|k|omega)Final"	1;
 		U	0.7;
 		UFinal	0.7;
 		"(k|omega|nuTilda|R|epsilon)"	0.7;

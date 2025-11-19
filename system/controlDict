@@ -15,21 +15,21 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     icoUncoupledKinematicParcelFoam;
+application     simpleFoam;
 
 startFrom       startTime;
 
-startTime       1000;
+startTime       0;
 
 stopAt          endTime;
 
-endTime         4000;
+endTime         1000;
 
 deltaT          1;
 
 writeControl    timeStep;
 
-writeInterval   25;
+writeInterval   100;
 
 purgeWrite      0;
 
